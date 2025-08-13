@@ -4,10 +4,14 @@ This document outlines coding and architectural best practices to follow as you 
 
 ---
 
+
 ## 1. Separation of Concerns
 - **Component Logic vs. Algorithm Logic:**
   - Keep UI components focused on rendering and state management.
   - Move maze generation, solving, and utility functions to separate modules (e.g., `src/logic/mazeUtils.ts`).
+- **Configuration Data:**
+  - Store all static configuration data—including constants like maze size, player position, and goal position—in a dedicated file (e.g., `src/logic/mazeConfig.ts`).
+  - This keeps components clean, makes configuration reusable, and supports future enhancements like dynamic or multiple maze presets.
 
 ## 2. Type Safety
 - Use TypeScript interfaces and types for all props, state, and algorithm data structures.
