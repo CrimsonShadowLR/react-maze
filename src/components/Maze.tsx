@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import MazeCell from './MazeCell';
+import MazeGrid from './MazeGrid';
 import { createInitialMaze } from '../logic/mazeUtils';
 import type { Cell } from '../logic/mazeUtils';
 
@@ -29,13 +29,7 @@ export default function Maze() {
       <button onClick={handleGenerateMaze} style={{ marginBottom: 12, padding: '0.5em 1em', fontWeight: 600 }}>
         Generate Maze
       </button>
-      {maze.map((rowArr, row) => (
-        <div key={row} style={{ display: 'flex' }}>
-          {rowArr.map((cell, col) => (
-            <MazeCell key={col} type={cell.type} />
-          ))}
-        </div>
-      ))}
+      <MazeGrid maze={maze} />
     </div>
   );
 }
